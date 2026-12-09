@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
       # Version comes from package.json's packageManager; must run before setup-node's pnpm cache.
-      - uses: pnpm/action-setup@v6.1.0
+      - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
