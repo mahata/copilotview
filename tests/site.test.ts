@@ -163,7 +163,13 @@ describe("Pages deployment", () => {
       "actions/upload-pages-artifact",
       "actions/deploy-pages",
     ]);
-    for (const step of deploy.steps) expect(step.uses).toMatch(/^actions\/[\w-]+@[a-f0-9]{40}$/);
+    const lock = parse(readFileSync(".github/workflows/actions.lock", "utf8")) as {
+      dependencies: Record<string, { commit: string }>;
+    };
+    for (const step of deploy.steps) {
+      expect(step.uses).toMatch(/^actions\/[\w-]+@v\d+\.\d+\.\d+$/);
+      expect(lock.dependencies[step.uses]?.commit).toMatch(/^sha1-[a-f0-9]{40}$/);
+    }
     const upload = deploy.steps.find((step) => step.uses.startsWith("actions/upload-pages-artifact@"));
     expect(upload?.with?.path).toBe("site");
     const checkout = deploy.steps.find((step) => step.uses.startsWith("actions/checkout@"));
