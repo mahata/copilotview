@@ -19,13 +19,13 @@ Use Node.js 24+ (built-in `node:sqlite`) and the pnpm version pinned in `package
 Run commands from the repository root:
 
 ```sh
-pnpm test -- tests/events.test.ts
+pnpm test tests/events.test.ts
 pnpm typecheck
 pnpm lint
 pnpm build
 ```
 
-Replace the test path with the affected tests; `pnpm test` runs all tests. CI runs lint, typecheck, tests, build, and the bundled CLI smoke test on Node.js 24 and 26.
+Replace the test path with the affected tests; `pnpm test` runs all tests. Do not insert `--` (`pnpm test -- <file>`): Vitest then ignores the filter and runs every test file. CI runs lint, typecheck, tests, build, and the bundled CLI smoke test on Node.js 24 and 26.
 
 `pnpm serve` starts the API on `127.0.0.1:4178`; run `pnpm dev:web` separately for Vite, which proxies `/api` there. For isolated CLI work, pass `--source <fixture-dir> --index <temporary-db>` instead of using the default personal history and index.
 
