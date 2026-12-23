@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.22",
+    "hono": "^4.13.26",
     "yaml": "^2.6.1"
   },
   "devDependencies": {
